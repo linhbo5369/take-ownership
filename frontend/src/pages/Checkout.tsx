@@ -49,6 +49,15 @@ export default function Checkout() {
     for (const f of FIELDS) {
       if (!values[f.key].trim()) next[f.key] = "Không được để trống";
     }
+
+    if (!next.phone && !/^0[0-9]{9}$/.test(values.phone.trim())) {
+      next.phone = "Số điện thoại phải có 10 chữ số và bắt đầu bằng 0";
+    }
+
+    if (!next.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email.trim())) {
+      next.email = "Email không đúng định dạng";
+    }
+    
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 

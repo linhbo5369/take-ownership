@@ -1,6 +1,7 @@
 """Order API: create an order (shipping, stock checks, stock deduction) and list orders."""
 from __future__ import annotations
 
+import re
 import secrets
 
 from fastapi import APIRouter, HTTPException
@@ -44,6 +45,18 @@ def create_order(order: OrderIn):
         value = getattr(order, field)
         if not value or not value.strip():
             raise HTTPException(status_code=400, detail=f"{label} không được để trống")
+
+    if not re.fullmatch(r"0[0-9]{9}", order.phone.strip()):
+        raise HTTPException(
+            status_code=422,
+            detail="Số điện thoại phải có 10 chữ số và bắt đầu bằng 0",
+        )
+
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", order.email.strip()):
+        raise HTTPException(
+            status_code=422,
+            detail="Email không đúng định dạng",
+        )
 
     # 2. There must be at least one line.
     if not order.lines:

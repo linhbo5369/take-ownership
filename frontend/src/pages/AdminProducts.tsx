@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchMeta, fetchProducts, type OrderOut } from "../api";
-import type { Category, Grade, Product } from "../types";
+import type { Category, Grade, GradeCode, Product } from "../types";
 import { fmtMoney } from "../format";
 
 export default function AdminProducts() {
@@ -175,7 +175,7 @@ function EditForm({
         <span>Hạng</span>
         <select
           value={form.grade}
-          onChange={(e) => setForm((f) => ({ ...f, grade: e.target.value }))}
+          onChange={(e) => setForm((f) => ({ ...f, grade: e.target.value as GradeCode }))}
         >
           {grades.map((g) => (
             <option key={g.code} value={g.code}>

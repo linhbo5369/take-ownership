@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
 import { fetchProducts } from "../api";
-import { GRADE_OPTIONS, CATEGORY_OPTIONS } from "../constants";
+import { GRADE_OPTIONS, CATEGORY_OPTIONS, SORT_OPTIONS } from "../constants";
+import { sortProducts, type SortKey } from "../sort";
 import type { Product } from "../types";
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [gradeFilter, setGradeFilter] = useState("all");
+  const [sort, setSort] = useState<SortKey>("default");
 
   useEffect(() => {
     fetchProducts()
@@ -23,6 +25,8 @@ export default function Home() {
     const matchGrade = gradeFilter === "all" || p.grade === gradeFilter;
     return matchSearch && matchCategory && matchGrade;
   });
+
+  const sorted = sortProducts(filtered, sort);
 
   if (error) return <p className="state-error">Lỗi: {error}</p>;
   if (allProducts === null) return <p className="state-loading">Đang tải sản phẩm…</p>;
@@ -70,15 +74,28 @@ export default function Home() {
             </option>
           ))}
         </select>
+
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value as SortKey)}
+          className="filter-select"
+          aria-label="Sắp xếp"
+        >
+          {SORT_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
       </div>
 
-      {filtered.length === 0 ? (
+      {sorted.length === 0 ? (
         <p className="no-results">
           Không có sản phẩm nào phù hợp với các điều kiện tìm kiếm.
         </p>
       ) : (
         <div className="product-grid">
-          {filtered.map((p) => (
+          {sorted.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>

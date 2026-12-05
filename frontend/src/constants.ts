@@ -24,6 +24,14 @@ export const GRADE_NAMES: Record<GradeCode, string> = {
 export const CATEGORY_OPTIONS = ["laptop", "dien-thoai", "may-tinh-bang", "phu-kien"];
 export const GRADE_OPTIONS = ["A", "B", "C", "Parts"];
 
+export const SORT_OPTIONS = [
+  { value: "default", label: "Sắp xếp: Mặc định" },
+  { value: "price-asc", label: "Giá: Thấp đến cao" },
+  { value: "price-desc", label: "Giá: Cao đến thấp" },
+  { value: "battery-asc", label: "Pin: Thấp đến cao" },
+  { value: "battery-desc", label: "Pin: Cao đến thấp" },
+];
+
 export function categoryName(slug: string): string {
   return CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
 }
