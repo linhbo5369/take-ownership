@@ -677,3 +677,78 @@ a:hover {
   background: var(--raspberry);
   color: #fff;
 }
+
+
+
+/* Admin products form */
+.admin-products {
+  max-width: 1080px;
+}
+
+.edit-form {
+  max-width: 580px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.edit-form .field {
+  grid-column: 1 / -1;
+}
+
+.edit-form label:nth-child(2),
+.edit-form label:nth-child(3),
+.edit-form label:nth-child(4) {
+  grid-column: auto;
+}
+
+.edit-form textarea {
+  resize: vertical;
+  border: none;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--ink);
+}
+
+.edit-form textarea:focus {
+  outline: 2px solid var(--green);
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+}
+
+.form-actions button:last-child {
+  border: 1px solid #ddd;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.form-actions button:last-child:hover {
+  background: #f5f8f9;
+}
+
+select {
+  border: none;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--ink);
+}
+
+select:focus {
+  outline: 2px solid var(--green);
+}

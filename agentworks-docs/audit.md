@@ -46,3 +46,11 @@
 **Context**: DELIVER - Implementation, Milestone 2. M1 verified in Chrome and committed by user.
 
 ---
+
+## Milestone 2 Complete - User Confirmation
+**Timestamp**: 2026-12-05T11:02:00Z
+**User Message**: "M2 đã thử thành công trên Chrome và đã commit. Làm M3 theo kế hoạch. Ưu tiên thêm/sửa sản phẩm trong admin và kiểm tra thay đổi hiện ở cửa hàng. Dừng khi phần này chạy được để tôi tạo commit #4. Sau đó hoàn thiện tìm kiếm/lọc, chạy npm test, cập nhật audit và SUBMISSION.md để tạo commit #5. Giữ nguyên docs/ và seed/."
+**Agent Reply**: Milestone 3 started: backend routes for admin add/edit product, frontend AdminProducts page, then search/filter, tests, audit and SUBMISSION.md.
+**Context**: DELIVER - Implementation, Milestone 3. M2 verified and committed by user.
+
+---

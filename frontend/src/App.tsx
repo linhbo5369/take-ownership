@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import Header from "./components/Header";
 import AdminOrders from "./pages/AdminOrders";
+import AdminProducts from "./pages/AdminProducts";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import Confirmation from "./pages/Confirmation";
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/thanh-toan" element={<Checkout />} />
           <Route path="/xac-nhan/:code" element={<Confirmation />} />
           <Route path="/admin/don-hang" element={<AdminOrders />} />
+          <Route path="/admin/san-pham" element={<AdminProducts />} />
         </Routes>
       </main>
       <footer className="footer">
