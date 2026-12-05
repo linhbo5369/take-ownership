@@ -54,3 +54,7 @@
 **Context**: DELIVER - Implementation, Milestone 3. M2 verified and committed by user.
 
 ---
+
+## Automated verification
+
+On Windows, `npm test` passed all 27 tests: 2 Vitest tests, 24 pytest tests, and 1 Playwright checkout test in Chrome. The checkout test verified the order code and a total of 220,000 VND.

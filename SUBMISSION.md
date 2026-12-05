@@ -17,3 +17,7 @@ Product admin: /admin/san-pham
 ## Known limitation
 
 - One test product image URL did not render on the detail page.
+
+## Automated verification
+
+On Windows, `npm test` passed all 27 tests: 2 Vitest tests, 24 pytest tests, and 1 Playwright checkout test in Chrome. The checkout test verified the order code and a total of 220,000 VND.
