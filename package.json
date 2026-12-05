@@ -1,0 +1,16 @@
+{
+  "name": "take-ownership",
+  "private": true,
+  "workspaces": ["frontend"],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c green,blue \"uv run --directory backend uvicorn app.main:app --reload --port 8000\" \"npm run dev -w frontend\"",
+    "seed": "uv run --directory backend python -m app.seed",
+    "test:frontend": "npm run test -w frontend",
+    "test:backend": "uv run pytest -q",
+    "test": "npm run test:frontend && npm run test:backend",
+    "postinstall": "uv sync"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -30,3 +30,11 @@
 **Context**: DEFINE - Delivery Planning complete; waiting for approval before DELIVER.
 
 ---
+
+## Milestone 1 Start - User Approval
+**Timestamp**: 2026-12-05T10:10:20Z
+**User Message**: "Chọn A: giao diện tiếng Việt. Tôi duyệt kế hoạch và đã commit phần Define. Bắt đầu M1 ngay. Dựng khung dự án đúng stack, cấu hình bốn lệnh npm, khởi tạo SQLite từ seed và nối storefront với API. Ưu tiên chạy được trên Windows và hiển thị đúng 10 sản phẩm mẫu, có ảnh, giá, hạng và pin bằng số. Giữ nguyên docs/ và seed/. Dừng khi tôi có thể mở app trong Chrome để kiểm tra và tạo commit #2."
+**Agent Reply**: Plan approved. UI labels Vietnamese. Milestone 1 started: scaffold stack, four npm commands, SQLite seeded from seed, storefront on API. Will stop when app is openable in Chrome for user testing.
+**Context**: DEFINE complete (user committed). DELIVER - Implementation, Milestone 1.
+
+---
