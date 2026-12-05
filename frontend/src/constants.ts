@@ -21,6 +21,9 @@ export const GRADE_NAMES: Record<GradeCode, string> = {
   Parts: "Lấy linh kiện",
 };
 
+export const CATEGORY_OPTIONS = ["laptop", "dien-thoai", "may-tinh-bang", "phu-kien"];
+export const GRADE_OPTIONS = ["A", "B", "C", "Parts"];
+
 export function categoryName(slug: string): string {
   return CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
 }
