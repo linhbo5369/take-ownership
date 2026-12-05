@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from .db import ROOT, init_db
+from .routes.orders import router as orders_router
 from .routes.products import router as products_router
 
 
@@ -27,6 +28,7 @@ app.add_middleware(
 )
 
 app.include_router(products_router)
+app.include_router(orders_router)
 
 IMAGES_DIR = ROOT / "seed" / "images"
 app.mount("/images", StaticFiles(directory=str(IMAGES_DIR)), name="images")

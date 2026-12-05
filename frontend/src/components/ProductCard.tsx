@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import BatteryBar from "./BatteryBar";
 import GradeBadge from "./GradeBadge";
 import { categoryName } from "../constants";
@@ -7,7 +8,7 @@ import type { Product } from "../types";
 export default function ProductCard({ product }: { product: Product }) {
   const soldOut = product.stock === 0;
   return (
-    <div className="card product-card">
+    <Link to={`/san-pham/${product.id}`} className="card product-card">
       <div className="card-photo">
         <img src={`/${product.image}`} alt={product.name} loading="lazy" />
         {soldOut && <span className="sold-out">Hết hàng</span>}
@@ -21,7 +22,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <p className="card-cat">{categoryName(product.category)}</p>
         <p className="card-price">{fmtMoney(product.price)}</p>
       </div>
-    </div>
+    </Link>
   );
 }
 

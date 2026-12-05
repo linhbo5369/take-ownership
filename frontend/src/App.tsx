@@ -1,7 +1,11 @@
 import { Route, Routes } from "react-router-dom";
 import Header from "./components/Header";
+import AdminOrders from "./pages/AdminOrders";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import Confirmation from "./pages/Confirmation";
 import Home from "./pages/Home";
+import Product from "./pages/Product";
 
 export default function App() {
   return (
@@ -10,7 +14,11 @@ export default function App() {
       <main className="main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/san-pham/:id" element={<Product />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/thanh-toan" element={<Checkout />} />
+          <Route path="/xac-nhan/:code" element={<Confirmation />} />
+          <Route path="/admin/don-hang" element={<AdminOrders />} />
         </Routes>
       </main>
       <footer className="footer">

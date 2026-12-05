@@ -1,12 +1,12 @@
 """Milestone 1: the API serves the 10 seed products with all required fields."""
 from fastapi.testclient import TestClient
 
-from app.db import init_db, reset_database
+from app.db import reset_database
 from app.main import app
 
 
 def client():
-    init_db()
+    reset_database()
     return TestClient(app)
 
 

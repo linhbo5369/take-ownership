@@ -38,3 +38,11 @@
 **Context**: DEFINE complete (user committed). DELIVER - Implementation, Milestone 1.
 
 ---
+
+## Milestone 1 Complete - User Confirmation
+**Timestamp**: 2026-12-05T10:36:00Z
+**User Message**: "M1 đã chạy trên Chrome và đã commit. Làm M2 theo agentworks-docs/execution-plan.md. Ưu tiên luồng giỏ hàng -> checkout -> mã xác nhận -> đơn xuất hiện trong admin. Backend tính phí ship, chặn mua quá tồn và trừ tồn khi đặt thành công. Dừng khi tôi có thể thử một đơn."
+**Agent Reply**: Milestone 2 started: backend rules (shipping, stock, order code, order routes), then cart/checkout/confirmation/admin orders UI, pytest for shipping and stock.
+**Context**: DELIVER - Implementation, Milestone 2. M1 verified in Chrome and committed by user.
+
+---

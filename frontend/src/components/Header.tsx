@@ -26,6 +26,9 @@ export default function Header() {
           <Link to="/" className="nav-link">
             Cửa hàng
           </Link>
+          <Link to="/admin/don-hang" className="nav-link">
+            Quản trị
+          </Link>
           <Link to="/cart" className="nav-link cart-link">
             Giỏ hàng <span className="cart-count">{count}</span>
           </Link>
