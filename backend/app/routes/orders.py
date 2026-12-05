@@ -7,6 +7,7 @@ import secrets
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import select, update
+from typing import Literal
 
 from ..db import get_engine, order_lines, orders, products
 from ..rules import compute_totals
@@ -176,3 +177,58 @@ def get_order_by_code(code: str):
         if row is None:
             raise HTTPException(status_code=404, detail="Không tìm thấy đơn hàng")
         return _order_with_lines(row, conn)
+
+
+class OrderStatusUpdate(BaseModel):
+    status: Literal["Shipping", "Completed", "Cancelled"]
+
+
+@router.patch("/orders/code/{code}/status")
+def update_order_status(code: str, body: OrderStatusUpdate):
+    allowed_previous = {
+        "Shipping": ("New",),
+        "Completed": ("Shipping",),
+        "Cancelled": ("New", "Shipping"),
+    }[body.status]
+
+    with get_engine().begin() as conn:
+        result = conn.execute(
+            update(orders)
+            .where(
+                orders.c.code == code,
+                orders.c.status.in_(allowed_previous),
+            )
+            .values(status=body.status)
+        )
+
+        if result.rowcount != 1:
+            exists = conn.execute(
+                select(orders.c.code).where(orders.c.code == code)
+            ).first()
+
+            if exists is None:
+                raise HTTPException(status_code=404, detail="Không tìm thấy đơn hàng")
+
+            raise HTTPException(
+                status_code=409,
+                detail="Không thể chuyển đơn hàng sang trạng thái này",
+            )
+
+        if body.status == "Cancelled":
+            order_id = conn.execute(
+                select(orders.c.id).where(orders.c.code == code)
+            ).scalar_one()
+
+            lines = conn.execute(
+                select(order_lines.c.product_id, order_lines.c.quantity)
+                .where(order_lines.c.order_id == order_id)
+            )
+
+            for line in lines:
+                conn.execute(
+                    update(products)
+                    .where(products.c.id == line.product_id)
+                    .values(stock=products.c.stock + line.quantity)
+                )
+
+    return {"code": code, "status": body.status}
