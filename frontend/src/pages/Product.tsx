@@ -14,6 +14,7 @@ export default function ProductPage() {
   const [error, setError] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     setQuantity(1);
@@ -41,7 +42,15 @@ export default function ProductPage() {
       </p>
       <div className="product-detail">
         <div className="product-photo">
-          <img src={`/${product.image}`} alt={product.name} />
+          {!product.image || imageError ? (
+            <div className="no-image">Chưa có ảnh</div>
+          ) : (
+            <img
+              src={`/${product.image}`}
+              alt={product.name}
+              onError={() => setImageError(true)}
+            />
+          )}
           {soldOut && <span className="sold-out">Hết hàng</span>}
         </div>
         <div className="product-info">
